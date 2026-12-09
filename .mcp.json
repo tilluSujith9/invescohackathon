@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "memory": {
+      "command": "node",
+      "args": [".claude/vendor/claude-code-memory/mcp/memory-server.mjs"],
+      "env": { "MEMORY_PLUGIN_DIR": ".claude/memory" }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "env": {
+    "MEMORY_PLUGIN_DIR": ".claude/memory"
+  },
+  "enableAllProjectMcpServers": false,
+  "enabledMcpjsonServers": ["memory"],
+  "permissions": {
+    "allow": [
+      "mcp__memory",
+      "Skill(frontend-design)",
+      "Skill(ui-ux-pro-max)",
+      "Skill(impeccable)",
+      "Skill(context-efficiency)",
+      "Skill(delegate-reading)",
+      "Skill(token-optimization)",
+      "Skill(memory)",
+      "Skill(make-plan)",
+      "Skill(handoff)",
+      "Bash(python3 .claude/skills/ui-ux-pro-max/scripts/search.py:*)",
+      "Bash(node .claude/skills/impeccable/scripts/load-context.mjs:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/vendor/claude-code-memory/scripts/inject-memory.mjs\"" } ] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/vendor/claude-code-memory/scripts/detect-correction.mjs\"" } ] }
+    ]
+  }
+}
